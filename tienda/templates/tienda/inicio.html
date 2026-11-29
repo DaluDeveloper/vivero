@@ -1,0 +1,35 @@
+{% extends "tienda/base.html" %}
+{% block contenido %}
+<section class="portada">
+  <h1>Plantas que sí<br>sobreviven en tu casa</h1>
+  <p>{{ plantas.count }} planta{{ plantas.count|pluralize }} {% if categoria_actual or q %}con tu filtro{% else %}en el vivero hoy{% endif %}. Aparta la tuya y pásala a recoger.</p>
+  {% if destacada %}
+  <a class="destacada" href="{% url 'detalle' destacada.pk %}">
+    <span class="destacada-hoja" aria-hidden="true"></span>
+    <span><strong>{{ destacada.nombre }}</strong><br>${{ destacada.precio|floatformat:0 }} · quedan {{ destacada.existencias }}</span>
+  </a>
+  {% endif %}
+</section>
+
+<nav class="filtros" aria-label="Categorías">
+  <a href="{% url 'inicio' %}" class="{% if not categoria_actual %}activo{% endif %}">Todas</a>
+  {% for c in categorias %}
+    <a href="?categoria={{ c.slug }}" class="{% if categoria_actual == c.slug %}activo{% endif %}">{{ c.nombre }}</a>
+  {% endfor %}
+</nav>
+
+<section class="rejilla">
+  {% for p in plantas %}
+  <a class="planta luz-{{ p.luz }}" href="{% url 'detalle' p.pk %}">
+    <div class="planta-tope"><span class="chip">{{ p.categoria }}</span>
+      {% if p.disponible %}<span class="stock">{{ p.existencias }} disp.</span>{% else %}<span class="stock agotada">Agotada</span>{% endif %}
+    </div>
+    <h2>{{ p.nombre }}</h2>
+    <p class="cient">{{ p.nombre_cientifico }}</p>
+    <p class="precio">${{ p.precio|floatformat:0 }}</p>
+  </a>
+  {% empty %}
+  <p class="vacio">No encontramos plantas con ese filtro. <a href="{% url 'inicio' %}">Ver todas</a></p>
+  {% endfor %}
+</section>
+{% endblock %}

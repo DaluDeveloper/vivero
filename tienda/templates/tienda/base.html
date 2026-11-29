@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Vivero Tlacuache{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'tienda/style.css' %}">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="{% url 'inicio' %}">Vivero Tlacuache</a>
+    <form class="buscar" method="get" action="{% url 'inicio' %}">
+      <input type="search" name="q" value="{{ q|default:'' }}" placeholder="Buscar planta" aria-label="Buscar planta">
+      <button>Buscar</button>
+    </form>
+  </header>
+  <main>{% block contenido %}{% endblock %}</main>
+  <footer class="pie">Vivero Tlacuache es un negocio ficticio. Abierto de martes a domingo, 9:00 a 18:00.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "tienda/base.html" %}
+{% block titulo %}{{ planta.nombre }} · Vivero Tlacuache{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'inicio' %}">Volver al catálogo</a>
+<article class="detalle luz-{{ planta.luz }}">
+  <div class="detalle-info">
+    <span class="chip">{{ planta.categoria }}</span>
+    <h1>{{ planta.nombre }}</h1>
+    <p class="cient">{{ planta.nombre_cientifico }}</p>
+    <p>{{ planta.descripcion }}</p>
+    <dl>
+      <div><dt>Luz</dt><dd>{{ planta.get_luz_display }}</dd></div>
+      <div><dt>Riego</dt><dd>{{ planta.riego }}</dd></div>
+      <div><dt>Precio</dt><dd>${{ planta.precio|floatformat:0 }}</dd></div>
+      <div><dt>Disponibles</dt><dd>{{ planta.existencias }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="detalle-pedido">
+    {% for m in messages %}<p class="aviso">{{ m }}</p>{% endfor %}
+    {% if planta.disponible %}
+    <h2>Apartar</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% for campo in form %}
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% for e in campo.errors %}<p class="error">{{ e }}</p>{% endfor %}
+      {% endfor %}
+      <button class="boton">Apartar planta</button>
+    </form>
+    {% else %}
+    <h2>Agotada</h2>
+    <p>Esta planta se terminó. Vuelve en unos días o revisa otras del catálogo.</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

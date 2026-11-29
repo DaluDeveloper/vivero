@@ -1,0 +1,60 @@
+:root{
+  --papel:#E4EEE6; --bosque:#17382B; --menta:#C9DFD0; --flor:#F4B63A; --ciruela:#5A2748; --tinta:#14231C;
+  --blanco:#F8FBF8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.05rem/1.55 "Figtree",system-ui,sans-serif}
+h1,h2,.marca{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ciruela);outline-offset:2px}
+
+.barra{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1rem clamp(1rem,5vw,3rem);background:var(--bosque);color:var(--blanco)}
+.marca{font-weight:800;font-size:1.4rem;text-decoration:none}
+.buscar{display:flex;gap:.5rem}
+.buscar input{padding:.55rem .8rem;border:0;border-radius:.4rem;min-width:11rem;font:inherit}
+.buscar button,.boton{background:var(--flor);color:var(--tinta);border:0;border-radius:.4rem;padding:.6rem 1.1rem;font:600 1rem "Figtree",sans-serif;cursor:pointer}
+.boton{width:100%;margin-top:1rem;padding:.8rem}
+
+main{max-width:68rem;margin:0 auto;padding:0 clamp(1rem,5vw,3rem) 3rem}
+
+.portada{display:grid;gap:1.2rem;padding:3rem 0 2rem}
+.portada h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;color:var(--bosque);max-width:12ch}
+.portada p{max-width:46ch;margin:0}
+.destacada{display:flex;align-items:center;gap:1rem;width:max-content;max-width:100%;background:var(--ciruela);color:var(--blanco);padding:.8rem 1.2rem .8rem .8rem;border-radius:3rem 1rem 3rem 1rem;text-decoration:none}
+.destacada-hoja{width:2.6rem;height:2.6rem;background:var(--flor);border-radius:100% 0 100% 0;flex:none}
+
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filtros a{padding:.4rem 1rem;border:2px solid var(--bosque);border-radius:2rem;text-decoration:none;font-weight:600}
+.filtros a.activo{background:var(--bosque);color:var(--blanco)}
+
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.planta{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem;border-radius:.4rem 2rem .4rem 2rem;background:var(--blanco);text-decoration:none;border-top:.6rem solid var(--bosque);transition:transform .15s}
+.planta:hover{transform:translateY(-3px)}
+.planta h2{font-size:1.5rem;font-weight:700}
+.planta-tope{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.luz-sol{border-top-color:var(--flor)}
+.luz-media{border-top-color:var(--bosque)}
+.luz-sombra{border-top-color:var(--ciruela)}
+.chip{background:var(--menta);padding:.1rem .7rem;border-radius:2rem;font-size:.85rem;font-weight:600}
+.stock{font-size:.85rem}
+.stock.agotada{color:var(--ciruela);font-weight:600}
+.cient{font-style:italic;margin:0;opacity:.75}
+.precio{margin:auto 0 0;padding-top:.8rem;font:800 1.6rem "Bricolage Grotesque",sans-serif}
+.vacio{grid-column:1/-1}
+
+.volver{display:inline-block;margin:1.5rem 0}
+.detalle{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;background:var(--blanco);padding:clamp(1.2rem,4vw,2.5rem);border-radius:.4rem 3rem .4rem 3rem;border-top:.8rem solid var(--bosque)}
+.detalle h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;margin:.6rem 0 .2rem}
+.detalle dl{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.5rem}
+.detalle dt{font-size:.9rem;opacity:.7}
+.detalle dd{margin:0;font-weight:600;font-size:1.15rem}
+.detalle-pedido{background:var(--menta);padding:1.4rem;border-radius:1.5rem .4rem 1.5rem .4rem;align-self:start}
+.detalle-pedido h2{font-size:1.6rem;margin-bottom:.6rem}
+.detalle-pedido label{display:block;margin-top:.8rem;font-weight:600}
+.detalle-pedido input{width:100%;padding:.6rem;border:2px solid var(--bosque);border-radius:.4rem;font:inherit;background:var(--blanco)}
+.aviso{background:var(--bosque);color:var(--blanco);padding:.7rem 1rem;border-radius:.4rem}
+.error{color:var(--ciruela);font-weight:600;margin:.3rem 0 0}
+
+.pie{text-align:center;padding:1.5rem;background:var(--bosque);color:var(--menta);font-size:.95rem}
+@media (max-width:720px){.detalle{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.planta{transition:none}}
