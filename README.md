@@ -19,3 +19,4 @@ python manage.py runserver
 ## Tablas
 - Categoria → Planta (una categoría tiene muchas plantas)
 - Pedido → Planta (cada apartado descuenta existencias)
+# vivero
